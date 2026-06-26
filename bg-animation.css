@@ -1,0 +1,388 @@
+/* ===========================================================
+   FRAME & FOLKLORE STUDIO — Colourful Background Animation
+   Cinematic aurora orbs, flowing gradients, section tints
+   =========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   AURORA CANVAS — fixed full-viewport layer behind everything
+   ══════════════════════════════════════════════════════════ */
+#aurora-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .38;
+  mix-blend-mode: screen;
+}
+
+/* ══════════════════════════════════════════════════════════
+   HERO — layered colour orbs
+   ══════════════════════════════════════════════════════════ */
+.hero {
+  isolation: isolate;
+}
+
+/* Orb container */
+.hero-orbs {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Warm gold/amber orb — top left */
+.orb-1 {
+  width: 640px; height: 640px;
+  background: radial-gradient(circle, rgba(201,140,40,.55) 0%, rgba(180,90,20,.25) 55%, transparent 75%);
+  top: -160px; left: -120px;
+  animation: orbDrift1 18s ease-in-out infinite alternate, orbFadeIn .001ms 0s forwards;
+}
+
+/* Deep teal/cyan orb — top right */
+.orb-2 {
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(20,160,160,.45) 0%, rgba(10,100,130,.2) 55%, transparent 75%);
+  top: -200px; right: -180px;
+  animation: orbDrift2 22s ease-in-out infinite alternate, orbFadeIn .001ms .2s forwards;
+}
+
+/* Rose/magenta orb — center bottom */
+.orb-3 {
+  width: 580px; height: 580px;
+  background: radial-gradient(circle, rgba(180,50,120,.4) 0%, rgba(120,30,80,.18) 55%, transparent 75%);
+  bottom: -100px; left: 30%;
+  animation: orbDrift3 25s ease-in-out infinite alternate, orbFadeIn .001ms .4s forwards;
+}
+
+/* Violet/indigo orb — mid left */
+.orb-4 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(90,60,200,.35) 0%, rgba(60,30,160,.15) 55%, transparent 75%);
+  top: 40%; left: -100px;
+  animation: orbDrift4 20s ease-in-out infinite alternate, orbFadeIn .001ms .6s forwards;
+}
+
+/* Soft ivory highlight orb — center */
+.orb-5 {
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(240,210,140,.22) 0%, transparent 65%);
+  top: 20%; left: 35%;
+  animation: orbDrift5 30s ease-in-out infinite alternate, orbFadeIn .001ms .8s forwards;
+}
+
+@keyframes orbFadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes orbDrift1 {
+  0%   { transform: translate(0,   0)   scale(1);    }
+  33%  { transform: translate(60px, 40px) scale(1.1); }
+  66%  { transform: translate(-30px, 70px) scale(.95); }
+  100% { transform: translate(80px, -30px) scale(1.08); }
+}
+@keyframes orbDrift2 {
+  0%   { transform: translate(0,   0)     scale(1);    }
+  40%  { transform: translate(-80px, 60px) scale(1.12); }
+  70%  { transform: translate(40px, 100px) scale(.92); }
+  100% { transform: translate(-50px, 20px)  scale(1.06); }
+}
+@keyframes orbDrift3 {
+  0%   { transform: translate(0,    0)    scale(1);    }
+  30%  { transform: translate(-60px,-40px) scale(1.14); }
+  65%  { transform: translate(80px,  30px) scale(.9); }
+  100% { transform: translate(-20px,-60px) scale(1.05); }
+}
+@keyframes orbDrift4 {
+  0%   { transform: translate(0,    0)   scale(1);    }
+  50%  { transform: translate(50px, 80px) scale(1.1); }
+  100% { transform: translate(-40px, -50px) scale(.94); }
+}
+@keyframes orbDrift5 {
+  0%   { transform: translate(0,  0)    scale(1);    }
+  50%  { transform: translate(-70px, 60px) scale(1.18); }
+  100% { transform: translate(90px, -40px) scale(.88); }
+}
+
+/* ══════════════════════════════════════════════════════════
+   SECTION COLOUR WASHES
+   Each section gets a subtle shifting gradient tint
+   ══════════════════════════════════════════════════════════ */
+
+/* Services — warm amber wash */
+#services {
+  position: relative;
+}
+#services::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 40%, rgba(160,90,20,.12) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 60% at 85% 60%, rgba(20,120,130,.08) 0%, transparent 65%);
+  animation: sectionWash 14s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+/* Portfolio — violet + teal */
+#portfolio {
+  position: relative;
+}
+#portfolio::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 45% at 80% 30%, rgba(80,40,180,.1) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 55% at 20% 70%, rgba(20,140,140,.08) 0%, transparent 65%);
+  animation: sectionWash 18s ease-in-out infinite alternate-reverse;
+  z-index: 0;
+}
+
+/* Why us — rose + gold */
+#why-us {
+  position: relative;
+}
+#why-us::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 90% 50%, rgba(160,40,100,.1) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 10% 40%, rgba(201,140,40,.09) 0%, transparent 65%);
+  animation: sectionWash 16s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+/* Testimonials — soft teal */
+#testimonials {
+  position: relative;
+}
+#testimonials::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 80%, rgba(10,120,140,.1) 0%, transparent 65%);
+  animation: sectionWash 20s ease-in-out infinite alternate-reverse;
+  z-index: 0;
+}
+
+/* Packages — deep violet */
+#packages {
+  position: relative;
+}
+#packages::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 100%, rgba(70,30,160,.13) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(201,130,40,.08) 0%, transparent 60%);
+  animation: sectionWash 22s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+/* FAQ — subtle cyan */
+#faq {
+  position: relative;
+}
+#faq::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 30% 50%, rgba(20,140,160,.07) 0%, transparent 65%);
+  animation: sectionWash 17s ease-in-out infinite alternate-reverse;
+  z-index: 0;
+}
+
+/* Contact — rose + gold */
+#contact {
+  position: relative;
+}
+#contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 55% at 20% 30%, rgba(170,50,100,.09) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 80% 70%, rgba(201,130,40,.08) 0%, transparent 60%);
+  animation: sectionWash 19s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes sectionWash {
+  0%   { opacity: .6; transform: scale(1)      translateX(0); }
+  50%  { opacity: 1;  transform: scale(1.06)   translateX(2%); }
+  100% { opacity: .7; transform: scale(.96)    translateX(-2%); }
+}
+
+/* Make sure section content sits above the pseudo wash */
+.section > .container,
+.section > div {
+  position: relative;
+  z-index: 1;
+}
+#services > .container,
+#portfolio > .container,
+#why-us > .container,
+#testimonials > .container,
+#packages > .container,
+#faq > .container,
+#contact > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ══════════════════════════════════════════════════════════
+   SERVICE CARDS — colour accent borders on hover
+   ══════════════════════════════════════════════════════════ */
+.service-card:nth-child(1):hover { border-color: rgba(201,140,40,.6); box-shadow: 0 24px 50px -20px rgba(201,140,40,.2); }
+.service-card:nth-child(2):hover { border-color: rgba(20,160,160,.5); box-shadow: 0 24px 50px -20px rgba(20,160,160,.18); }
+.service-card:nth-child(3):hover { border-color: rgba(180,50,120,.5); box-shadow: 0 24px 50px -20px rgba(180,50,120,.18); }
+.service-card:nth-child(4):hover { border-color: rgba(90,60,200,.5);  box-shadow: 0 24px 50px -20px rgba(90,60,200,.18); }
+.service-card:nth-child(5):hover { border-color: rgba(20,140,130,.5); box-shadow: 0 24px 50px -20px rgba(20,140,130,.18); }
+.service-card:nth-child(6):hover { border-color: rgba(201,130,40,.55);box-shadow: 0 24px 50px -20px rgba(201,130,40,.2); }
+
+/* ══════════════════════════════════════════════════════════
+   MASONRY ITEMS — colour accent on hover
+   ══════════════════════════════════════════════════════════ */
+.masonry-item:nth-child(3n+1):hover { box-shadow: 0 20px 50px -14px rgba(180,50,120,.45); }
+.masonry-item:nth-child(3n+2):hover { box-shadow: 0 20px 50px -14px rgba(20,140,160,.45); }
+.masonry-item:nth-child(3n):hover   { box-shadow: 0 20px 50px -14px rgba(90,50,190,.45); }
+
+/* ══════════════════════════════════════════════════════════
+   TESTIMONIAL CARDS — soft colour left border
+   ══════════════════════════════════════════════════════════ */
+.testimonial-card:nth-child(1) { border-left: 2px solid rgba(201,140,40,.5); }
+.testimonial-card:nth-child(2) { border-left: 2px solid rgba(20,160,140,.5); }
+.testimonial-card:nth-child(3) { border-left: 2px solid rgba(90,60,200,.5); }
+.testimonial-card:nth-child(4) { border-left: 2px solid rgba(180,50,120,.5); }
+
+/* ══════════════════════════════════════════════════════════
+   PACKAGE CARDS — colourful top accent bars
+   ══════════════════════════════════════════════════════════ */
+.package-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+.package-card:nth-child(1)::after { background: linear-gradient(90deg, rgba(20,140,160,.8), rgba(20,160,140,.6)); }
+.package-card:nth-child(2)::after { background: linear-gradient(90deg, rgba(201,140,40,1), rgba(220,170,60,.8)); }
+.package-card:nth-child(3)::after { background: linear-gradient(90deg, rgba(90,60,200,.8), rgba(180,50,120,.7)); }
+.package-card:nth-child(1):hover::after,
+.package-card:nth-child(2):hover::after,
+.package-card:nth-child(3):hover::after { opacity: 1; }
+
+/* Featured card always shows its bar */
+.package-card.is-featured::after { opacity: 1; }
+
+/* ══════════════════════════════════════════════════════════
+   WHY-US NUMBERS — colour cycling
+   ══════════════════════════════════════════════════════════ */
+.why-item:nth-child(1) .why-no { color: #c98c28; }
+.why-item:nth-child(2) .why-no { color: #14a09a; }
+.why-item:nth-child(3) .why-no { color: #b43278; }
+.why-item:nth-child(4) .why-no { color: #5a3cc8; }
+.why-item:nth-child(5) .why-no { color: #18908a; }
+
+/* ══════════════════════════════════════════════════════════
+   FILTER BUTTONS — coloured active states
+   ══════════════════════════════════════════════════════════ */
+.filter-btn[data-filter="wedding"].is-active    { background: rgba(201,140,40,1);  border-color: rgba(201,140,40,1);  color: #18130a; }
+.filter-btn[data-filter="pre-wedding"].is-active{ background: rgba(20,160,140,1);  border-color: rgba(20,160,140,1);  color: #042e2a; }
+.filter-btn[data-filter="maternity"].is-active  { background: rgba(180,50,120,1);  border-color: rgba(180,50,120,1);  color: #fff; }
+.filter-btn[data-filter="baby"].is-active       { background: rgba(90,60,200,1);   border-color: rgba(90,60,200,1);   color: #fff; }
+.filter-btn[data-filter="corporate"].is-active  { background: rgba(20,140,160,1);  border-color: rgba(20,140,160,1);  color: #fff; }
+
+/* ══════════════════════════════════════════════════════════
+   FOOTER — subtle aurora at top edge
+   ══════════════════════════════════════════════════════════ */
+.footer {
+  position: relative;
+  overflow: hidden;
+}
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(20,140,160,.6) 20%,
+    rgba(201,140,40,.8) 45%,
+    rgba(180,50,120,.6) 70%,
+    rgba(90,60,200,.5) 85%,
+    transparent 100%
+  );
+  animation: footerRainbow 8s linear infinite;
+}
+@keyframes footerRainbow {
+  0%   { background-position: 0% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   SCROLL CUE LINE — gold to teal gradient drip
+   ══════════════════════════════════════════════════════════ */
+.scroll-line {
+  background: linear-gradient(180deg, rgba(201,140,40,.8), rgba(20,160,140,.4), transparent);
+}
+
+/* ══════════════════════════════════════════════════════════
+   SPROCKET DIVIDER — colourful dots
+   ══════════════════════════════════════════════════════════ */
+.sprocket-row {
+  background-image: radial-gradient(circle, rgba(201,140,40,.3) 2.5px, transparent 2.6px);
+}
+
+/* ══════════════════════════════════════════════════════════
+   EYEBROW TEXT — shifting colour
+   ══════════════════════════════════════════════════════════ */
+.section-head .eyebrow {
+  background: linear-gradient(90deg, #c9a04f, #14a09a, #b43278, #c9a04f);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: eyebrowShift 8s linear infinite;
+}
+@keyframes eyebrowShift {
+  0%   { background-position: 0%   50%; }
+  100% { background-position: 300% 50%; }
+}
+
+/* Keep hero eyebrow gold */
+.hero-content .eyebrow {
+  background: none;
+  -webkit-text-fill-color: var(--color-gold);
+  color: var(--color-gold);
+  animation: none;
+}
